@@ -1,0 +1,152 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+@media (min-width: 768px) {
+  .page { flex-direction: row; }
+}
+
+/* Left panel */
+.leftPanel {
+  background: linear-gradient(145deg, var(--charcoal) 0%, var(--charcoal-soft) 100%);
+  color: white;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  min-height: 200px;
+}
+
+@media (min-width: 768px) {
+  .leftPanel { width: 42%; min-height: 100dvh; padding: 3rem; }
+}
+
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--rose-light);
+}
+
+.leftContent {
+  margin-top: auto;
+  padding-top: 2rem;
+}
+
+.leftContent h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.leftContent h1 em {
+  color: var(--rose-light);
+  font-style: italic;
+}
+
+.leftContent p {
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  max-width: 300px;
+}
+
+.floatingHearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floatingHearts span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: 1.5rem;
+  opacity: 0.2;
+  animation: float 4s ease-in-out var(--d) infinite;
+}
+
+/* Right panel */
+.rightPanel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1.25rem;
+  background: var(--off-white);
+}
+
+.formCard {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  animation: fadeUp 0.4s ease;
+}
+
+.formTitle {
+  font-size: 1.8rem;
+  margin-bottom: 0.4rem;
+  color: var(--charcoal);
+}
+
+.formSubtitle {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+
+.formLink {
+  color: var(--rose);
+  font-weight: 500;
+}
+
+.form { display: flex; flex-direction: column; gap: 1.25rem; }
+
+.field { display: flex; flex-direction: column; }
+
+.inputWrap { position: relative; }
+
+.inputIcon {
+  position: absolute;
+  left: 0.9rem; top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.inputWithIcon { padding-left: 2.5rem !important; }
+
+.eyeBtn {
+  position: absolute;
+  right: 0.9rem; top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  color: var(--muted);
+  padding: 0.2rem;
+}
+.eyeBtn:hover { color: var(--rose); }
+
+.submitBtn { width: 100%; justify-content: center; padding: 0.9rem; margin-top: 0.5rem; }
+
+/* Two column grid for register */
+.twoCol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.divider {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin: 0.5rem 0;
+  color: var(--muted); font-size: 0.85rem;
+}
+.divider::before, .divider::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}

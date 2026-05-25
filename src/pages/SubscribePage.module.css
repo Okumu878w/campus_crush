@@ -1,0 +1,135 @@
+.page {
+  max-width: 540px; margin: 0 auto;
+  padding: 1.5rem 1rem 6rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+}
+@media (min-width: 768px) { .page { padding: 2rem 2rem 2rem; } }
+
+.header { display: flex; align-items: center; gap: 0.75rem; }
+.backBtn { background: none; color: var(--slate); padding: 0.4rem; border-radius: 8px; transition: all 0.2s; }
+.backBtn:hover { background: var(--border); }
+.title { font-family: var(--font-display); font-size: 1.5rem; }
+
+/* Hero */
+.hero { text-align: center; padding: 1rem 0; }
+.heroEmoji { font-size: 3rem; margin-bottom: 0.75rem; animation: float 3s ease-in-out infinite; }
+.heroTitle { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 0.5rem; }
+.heroSub { color: var(--muted); }
+
+/* Plans */
+.plans { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.planCard {
+  padding: 1.25rem; cursor: pointer; position: relative;
+  transition: all 0.2s; border: 2px solid var(--border);
+}
+.planCard:hover { border-color: var(--rose); }
+.planCardActive { border-color: var(--rose) !important; box-shadow: var(--shadow-md); }
+
+.popularBadge {
+  position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gold), #e08e00);
+  color: white; font-size: 0.75rem; font-weight: 700;
+  padding: 0.25rem 0.75rem; border-radius: 100px; white-space: nowrap;
+}
+
+.planHeader {
+  display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;
+}
+.planIcon { font-size: 1.5rem; }
+.planLabel { font-family: var(--font-display); font-size: 1.1rem; }
+.planPrice { display: flex; align-items: baseline; gap: 0.25rem; }
+.planPrice span { font-size: 1.25rem; font-weight: 700; color: var(--rose); }
+.planPrice small { color: var(--muted); font-size: 0.85rem; }
+
+.planRadio {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border);
+  margin-left: auto; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.planRadioActive { background: var(--rose); border-color: var(--rose); color: white; }
+
+.planFeatures { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+.planFeatures li { font-size: 0.88rem; color: var(--slate); display: flex; align-items: center; gap: 0.5rem; }
+.checkmark { color: var(--rose); font-weight: 700; }
+
+.trialNote { text-align: center; font-size: 0.82rem; color: var(--muted); }
+
+.devBtn {
+  background: #f5f5f5; border: 1px dashed #ccc;
+  color: #888; font-size: 0.8rem; font-family: var(--font-body);
+  padding: 0.6rem 1rem; border-radius: var(--radius-sm);
+  text-align: center; transition: all 0.2s;
+}
+.devBtn:hover { background: #eee; }
+
+/* Payment */
+.paymentCard {
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 1.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
+  animation: fadeUp 0.3s ease;
+}
+
+.paymentSummary {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.75rem 1rem; background: var(--rose-pale);
+  border-radius: var(--radius-sm); font-weight: 600; color: var(--rose);
+}
+.paymentAmount { font-size: 1.1rem; }
+
+.mpesaSection { display: flex; flex-direction: column; }
+.mpesaLogo {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-weight: 600; color: #00a651; font-size: 1rem;
+  margin-bottom: 0.5rem;
+}
+.phoneHint { font-size: 0.78rem; color: var(--muted); margin-top: 0.5rem; }
+
+/* Pending */
+.pendingCard {
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); padding: 2rem 1.5rem;
+  display: flex; flex-direction: column; gap: 1rem;
+  align-items: center; text-align: center;
+  animation: fadeUp 0.3s ease;
+}
+.pendingIcon { font-size: 3.5rem; animation: pulse-heart 2s infinite; }
+.pendingTitle { font-family: var(--font-display); font-size: 1.6rem; }
+.pendingSub { color: var(--muted); max-width: 300px; line-height: 1.6; }
+
+.pendingSteps { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; text-align: left; }
+.step {
+  display: flex; gap: 0.75rem; align-items: flex-start;
+  font-size: 0.9rem; color: var(--slate);
+}
+.step span {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--rose); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 700; flex-shrink: 0;
+}
+.paystackInfo {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.payMethods {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.payMethods span {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 0.35rem 0.85rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--slate);
+}

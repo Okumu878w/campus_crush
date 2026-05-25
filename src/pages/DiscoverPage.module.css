@@ -1,0 +1,167 @@
+.page {
+  min-height: 100dvh;
+  display: flex; flex-direction: column;
+  padding: 1.5rem 1rem 6rem;
+  max-width: 480px; margin: 0 auto;
+}
+
+@media (min-width: 768px) { .page { padding: 2rem 2rem 2rem; } }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.title { font-family: var(--font-display); font-size: 1.8rem; color: var(--charcoal); }
+
+.refreshBtn {
+  background: white; border: 1px solid var(--border);
+  border-radius: 50%; width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); transition: all 0.2s;
+}
+.refreshBtn:hover { color: var(--rose); border-color: var(--rose); }
+
+/* Card stack */
+.cardStack {
+  flex: 1; position: relative;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 460px;
+}
+
+.profileCard {
+  position: absolute;
+  width: 100%; max-width: 380px;
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+}
+
+.profileCardBehind {
+  transform: scale(0.95) translateY(12px);
+  z-index: 0;
+  box-shadow: none;
+  border: 1px solid var(--border);
+}
+
+.swiping_like { transform: translateX(120%) rotate(15deg); opacity: 0; }
+.swiping_pass { transform: translateX(-120%) rotate(-15deg); opacity: 0; }
+.swiping_supercrush { transform: translateY(-120%); opacity: 0; }
+
+.swipeLabel {
+  position: absolute; top: 1.5rem;
+  z-index: 10;
+  padding: 0.4rem 1rem;
+  border-radius: 8px;
+  font-weight: 700; font-size: 1.2rem;
+  border: 3px solid;
+  transform: rotate(-15deg);
+}
+.swipeLabelLike { right: 1.5rem; color: var(--rose); border-color: var(--rose); background: rgba(232,68,90,0.1); transform: rotate(15deg); }
+.swipeLabelPass { left: 1.5rem; color: #888; border-color: #aaa; background: rgba(0,0,0,0.05); transform: rotate(-15deg); }
+.swipeLabelSuper { right: 1.5rem; color: var(--gold); border-color: var(--gold); background: rgba(240,165,0,0.1); }
+
+.cardPhoto {
+  height: 320px; position: relative;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.cardPhotoImg {
+  width: 100%; height: 100%; object-fit: cover;
+  position: absolute; inset: 0;
+}
+
+.photoEmoji { font-size: 5rem; z-index: 1; }
+
+.cardGradient {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+  background: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4));
+}
+
+.cardInfo { padding: 1.25rem; }
+
+.cardNameRow { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem; }
+.cardName { font-family: var(--font-display); font-size: 1.5rem; }
+.verifiedBadge {
+  background: var(--rose); color: white;
+  border-radius: 50%; width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+}
+
+.cardMeta { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.6rem; }
+.cardBio { font-size: 0.9rem; color: var(--slate); margin-bottom: 0.75rem; line-height: 1.5; }
+
+.interests { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.interestTag {
+  background: var(--rose-pale); color: var(--rose);
+  padding: 0.25rem 0.65rem; border-radius: 100px;
+  font-size: 0.78rem; font-weight: 500;
+}
+
+/* Actions */
+.actions {
+  display: flex; justify-content: center; align-items: center;
+  gap: 1rem; padding: 1.5rem 0;
+}
+
+.actionBtn {
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; box-shadow: var(--shadow-sm);
+}
+.actionBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.actionBtn:not(:disabled):hover { transform: scale(1.08); }
+
+.passBtn { width: 60px; height: 60px; background: white; color: #aaa; border: 2px solid #eee; }
+.passBtn:hover { border-color: #aaa; color: #666; }
+
+.superBtn { width: 50px; height: 50px; background: white; color: var(--gold); border: 2px solid var(--gold-light); }
+
+.likeBtn {
+  width: 70px; height: 70px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: white;
+  box-shadow: 0 8px 24px rgba(232,68,90,0.4);
+}
+
+/* States */
+.emptyState, .loadingState, .gateCard {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  gap: 1rem; padding: 2rem;
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  width: 100%; min-height: 300px;
+}
+
+.emptyState h3, .gateCard h2 { font-family: var(--font-display); font-size: 1.5rem; }
+.emptyState p, .gateCard p { color: var(--muted); max-width: 280px; }
+
+.gateEmoji { font-size: 3.5rem; animation: float 3s ease-in-out infinite; }
+.gateNote { font-size: 0.8rem; color: var(--muted); }
+
+.loadingHeart { font-size: 3rem; animation: pulse-heart 1s ease-in-out infinite; }
+.loadingState p { color: var(--muted); }
+
+/* Match modal */
+.matchOverlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(26,26,46,0.8);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1.5rem;
+  animation: fadeIn 0.3s ease;
+}
+
+.matchModal {
+  background: white; border-radius: var(--radius-lg);
+  padding: 2.5rem 2rem; text-align: center;
+  max-width: 340px; width: 100%;
+  animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.matchEmoji { font-size: 3.5rem; margin-bottom: 0.75rem; animation: pulse-heart 1.5s infinite; }
+.matchTitle { font-family: var(--font-display); font-size: 2rem; color: var(--rose); margin-bottom: 0.5rem; }
+.matchSub { color: var(--muted); margin-bottom: 1.5rem; }

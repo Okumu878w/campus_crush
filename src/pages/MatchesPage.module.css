@@ -1,0 +1,67 @@
+.page {
+  min-height: 100dvh;
+  padding: 1.5rem 1rem 6rem;
+  max-width: 680px; margin: 0 auto;
+}
+@media (min-width: 768px) { .page { padding: 2rem 2rem 2rem; } }
+
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+.title {
+  font-family: var(--font-display); font-size: 1.8rem;
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.count {
+  font-size: 0.85rem; color: var(--muted);
+  background: var(--border); padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+}
+
+.matchList { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.matchCard {
+  display: flex; align-items: center; gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: white; border-radius: var(--radius);
+  border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.2s;
+}
+.matchCard:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); border-color: var(--blush); }
+
+.matchAvatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem; flex-shrink: 0; position: relative; overflow: hidden;
+}
+.matchAvatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+
+.unreadDot {
+  position: absolute; top: 2px; right: 2px;
+  width: 12px; height: 12px; background: var(--rose);
+  border-radius: 50%; border: 2px solid white;
+}
+
+.matchContent { flex: 1; min-width: 0; }
+.matchTop { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.25rem; }
+.matchName { font-weight: 600; font-size: 1rem; }
+.matchMeta { font-size: 0.78rem; color: var(--muted); }
+.matchTime { font-size: 0.75rem; color: var(--muted); white-space: nowrap; margin-left: 0.5rem; }
+.matchPreview {
+  font-size: 0.85rem; color: var(--slate);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.chatIcon { color: var(--muted); flex-shrink: 0; }
+
+.empty, .gate, .loading {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center;
+  gap: 1rem; padding: 3rem 2rem;
+  background: white; border-radius: var(--radius-lg);
+  border: 1px solid var(--border); min-height: 320px; margin-top: 1rem;
+}
+.empty h3, .gate h2 { font-family: var(--font-display); font-size: 1.5rem; }
+.empty p, .gate p { color: var(--muted); max-width: 260px; }
+.loading p { color: var(--muted); }
